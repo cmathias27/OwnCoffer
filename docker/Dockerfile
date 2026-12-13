@@ -44,7 +44,7 @@ RUN dart build cli --target bin/main.dart --output build \
 # in this file, never online. The month of the CI build refreshes it at each
 # version; the month before is tried when the new one is not out yet.
 # GEOIP_MONTH=none builds without it (every place unknown).
-FROM alpine:3.24 AS geoip
+FROM alpine:3.25 AS geoip
 ARG GEOIP_MONTH=
 WORKDIR /geoip
 RUN set -eu; \
@@ -66,7 +66,7 @@ RUN set -eu; \
       'https://creativecommons.org/licenses/by/4.0/' > LISEZMOI.txt
 
 # --- Runtime ------------------------------------------------------------------
-FROM alpine:3.24
+FROM alpine:3.25
 # Fixed ids: the host gives this user the shared docker/state folder.
 RUN addgroup -S -g 10001 owncoffer && adduser -S -u 10001 -G owncoffer owncoffer
 WORKDIR /app
