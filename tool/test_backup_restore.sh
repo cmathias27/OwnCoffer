@@ -55,7 +55,10 @@ grep -qx 'encrypted=true' docker/state/backup-last || fail "backup-last: not enc
 grep -q "$(basename "$file")" docker/state/backups.tsv || fail "backup not listed"
 
 step "Test de restauration automatique"
+volumes_before=$(docker volume ls -q | sort)
 docker/restore-test.sh
+left=$(comm -13 <(echo "$volumes_before") <(docker volume ls -q | sort))
+[[ -z $left ]] || fail "restore test left a volume behind: $left"
 grep -qx 'ok=true' docker/state/restore-test || fail "restore test not ok"
 grep -qx 'operations=500' docker/state/restore-test || fail "operations not restored"
 
