@@ -2,6 +2,11 @@
 
 Les versions suivent le [versionnage sémantique](https://semver.org/lang/fr/). L'image Docker de chaque version est `ghcr.io/cmathias27/owncoffer:<version>` ; l'installation et la mise à jour sont décrites dans [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
+## 1.39.1 (décembre 2026)
+### Test de restauration : plus de volume Docker oublié
+- **Espace disque** : le test de restauration de chaque nuit supprime désormais le volume de sa base jetable. Il en laissait un d'environ 56 Mo à chaque passage.
+- Les volumes déjà laissés par les versions précédentes ne sont pas supprimés automatiquement.
+
 ## 1.39.0 (novembre 2026)
 ### Débit différé configuré et sélection multi-comptes dans le budget (décision 0052)
 - **Cycle de débit différé et en-cours** : configuration du jour d'arrêté (ex. 28) et du jour de prélèvement (ex. 4) sur les comptes de type carte à débit différé. Le solde du compte n'affiche que l'en-cours de la période active en cours.

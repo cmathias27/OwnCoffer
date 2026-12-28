@@ -41,7 +41,9 @@ fail() {
   write_state false "$1"
   exit 1
 }
-cleanup() { docker rm -f "$name" >/dev/null 2>&1 || true; }
+# -v: the image declares a data volume; without it, "docker rm -f" would
+# leave one orphan volume behind every night.
+cleanup() { docker rm -fv "$name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 [[ -n $file ]] || fail "no backup to test"
